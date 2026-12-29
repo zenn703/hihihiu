@@ -1,0 +1,270 @@
+﻿<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Risma my love 💕</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-image: url('backround/b6913198eca3f0f485898934753b27ca.jpg'),
+                        linear-gradient(135deg, #ff9a9e, #a18cd1);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      font-family: 'Georgia', serif;
+    }
+
+    #login-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 28px;
+      padding: 48px 56px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25),
+                  0 1.5px 8px rgba(255, 182, 193, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    #login-card h1 {
+      font-size: 2.4rem;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(220, 80, 120, 0.45),
+                   0 1px 3px rgba(0, 0, 0, 0.3);
+      letter-spacing: 1px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    #login-btn {
+      padding: 14px 48px;
+      font-size: 1.05rem;
+      font-family: 'Georgia', serif;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #e75480 0%, #c2185b 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(220, 80, 120, 0.4);
+      letter-spacing: 1.5px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    #login-btn:hover {
+      background: linear-gradient(135deg, #f06292 0%, #e75480 100%);
+      box-shadow: 0 8px 28px rgba(220, 80, 120, 0.55);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    #login-btn:active {
+      transform: translateY(0) scale(0.98);
+      box-shadow: 0 2px 10px rgba(220, 80, 120, 0.3);
+    }
+
+    /* ── Post-Login UI ── */
+    #post-login {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 32px;
+      padding: 48px 24px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    /* Shared card style — matches login card */
+    .content-card {
+      width: 100%;
+      padding: 44px 52px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 24px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25),
+                  0 1.5px 8px rgba(255, 182, 193, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #fff;
+      text-align: center;
+    }
+
+    .content-card h2 {
+      font-size: 1.75rem;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      font-style: italic;
+      text-shadow: 0 2px 12px rgba(220, 80, 120, 0.45),
+                   0 1px 3px rgba(0, 0, 0, 0.3);
+      letter-spacing: 0.5px;
+      margin-bottom: 20px;
+    }
+
+    .content-card p {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      font-family: 'Georgia', serif;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      color: #000;
+    }
+
+    .content-card .card-icon {
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .reveal-btn {
+      margin-top: 24px;
+      padding: 12px 36px;
+      font-size: 1rem;
+      font-family: 'Georgia', serif;
+      font-weight: bold;
+      color: #fff;
+      background: linear-gradient(135deg, #e75480 0%, #c2185b 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 4px 18px rgba(220, 80, 120, 0.4);
+      letter-spacing: 1px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+
+    .reveal-btn:hover {
+      background: linear-gradient(135deg, #f06292 0%, #e75480 100%);
+      box-shadow: 0 8px 28px rgba(220, 80, 120, 0.55);
+      transform: translateY(-2px) scale(1.04);
+    }
+
+    .reveal-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .reveal-text {
+      display: none;
+      margin-top: 20px;
+      font-size: 1.05rem;
+      line-height: 1.85;
+      font-family: 'Georgia', serif;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      color: #000;
+      animation: fadeInUp 0.4s ease forwards;
+    }
+
+    #message-card {
+      background: rgba(255, 220, 230, 0.2);
+      border-color: rgba(255, 182, 193, 0.5);
+    }
+
+    #apology-card {
+      background: rgba(220, 200, 255, 0.2);
+      border-color: rgba(200, 170, 240, 0.5);
+    }
+
+
+
+    /* ── Fade transitions ── */
+    #login-card {
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    #login-card.fade-out {
+      opacity: 0;
+      transform: scale(0.95);
+      pointer-events: none;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #post-login.fade-in {
+      animation: fadeInUp 0.45s ease forwards;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="login-card">
+    <h1>For Risma my lovee bee</h1>
+    <button id="login-btn">Login</button>
+  </div>
+
+  <div id="post-login">
+
+    <!-- Card 1: Pesan buat Risma my love -->
+    <div id="message-card" class="content-card">
+      <span class="card-icon">💌</span>
+      <h2>Buat Risma, Cintaku</h2>
+      <p>Pesan spesial buat kamu tersimpan di sini 💕</p>
+      <button class="reveal-btn" onclick="revealText(this)">Buka Pesannya 💌</button>
+      <p class="reveal-text" style="color:#000;">
+        terimakasii Rismaaa sudaa hadir di hidup atuu, gaa nyangkaa jugaa ikyy eh saling sukaa,
+        iky jugaa tidaa meyangkaa kita satu pulauuu,
+        semogaa kita bertemuu suatu saat nantiii love u risma my bee 💕
+      </p>
+    </div>
+
+    <!-- Card 2: Permintaan maaf dari Ikky -->
+    <div id="apology-card" class="content-card">
+      <span class="card-icon">💕😘</span>
+      <h2>Maafinn atuu rismaa my loppp</h2>
+      <p>Ada sesuatu yang ingin Ikky sampaikan buat kamu 💕</p>
+      <button class="reveal-btn" onclick="revealText(this)">Baca Pesannya 💕😘</button>
+      <p class="reveal-text" style="color:#000;">
+        maafin yaaa iky adaa salahh ke rismaa, kayaa tadii siang tadii membuat rismaa jadii kesal samaaa ikyy,
+        nantii ikyy tanya duluu dehh kalauu mau bercandaa hehe takutt rismaa kesell lagii samaa ikyy,
+        dann maafin jugaaa kalauu iky adaa salah kata ke rismaaa lop uuu rismaa sekebonn 💕
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    const loginBtn  = document.getElementById('login-btn');
+    const loginCard = document.getElementById('login-card');
+    const postLogin = document.getElementById('post-login');
+
+    loginBtn.addEventListener('click', function () {
+      // Fade out login card
+      loginCard.classList.add('fade-out');
+
+      // After fade-out completes, hide it and reveal post-login
+      loginCard.addEventListener('transitionend', function handler() {
+        loginCard.style.display = 'none';
+
+        postLogin.style.display = 'flex';
+        postLogin.classList.add('fade-in');
+
+        loginCard.removeEventListener('transitionend', handler);
+      });
+    });
+
+    function revealText(btn) {
+      const text = btn.nextElementSibling;
+      text.style.display = 'block';
+      btn.style.display = 'none';
+    }
+  </script>
+</body>
+</html>
